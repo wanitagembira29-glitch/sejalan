@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sejalan — Aplikasi Keuangan & Ruang Pasutri (Sekali Bayar)</title>
+  <meta name="description" content="Kelola keuangan & rumah tangga berdua lebih tenang dan transparan. Aplikasi web full-screen berbasis Google Sheets pribadi. Sekali bayar, tanpa langganan bulanan." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              deep: '#0F3D3E',
+              mid: '#165B5C',
+              mint: '#E6F4F1',
+              coral: '#E86A58',
+              coralHover: '#D45543',
+              bg: '#F4F7F6',
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(15, 61, 62, 0.08)',
+            card: '0 20px 45px -15px rgba(15, 61, 62, 0.14)',
+            coral: '0 10px 25px -5px rgba(232, 106, 88, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-brand-bg text-slate-800 font-sans antialiased selection:bg-brand-mint selection:text-brand-deep pb-24 md:pb-0">
+
+  <!-- ==================== 1. STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo (SVG Dual-Path Original) -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-brand-deep flex items-center justify-center shadow-sm group-hover:bg-brand-mid transition-colors">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M5 17C5 13 8 11 12 11C16 11 19 9 19 5" stroke="#E6F4F1" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M5 19C5 15.5 8 14 12 14C16 14 19 12 19 8.5" stroke="#E86A58" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="19" cy="5" r="2" fill="#E6F4F1"/>
+            <circle cx="5" cy="19" r="2" fill="#E86A58"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-lg font-extrabold tracking-tight text-brand-deep">Sejalan</span>
+          <span class="block text-[11px] font-medium text-slate-500">Ruang Pasutri</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#masalah" class="hover:text-brand-deep transition-colors">Masalah</a>
+        <a href="#fitur" class="hover:text-brand-deep transition-colors">Fitur</a>
+        <a href="#cara-kerja" class="hover:text-brand-deep transition-colors">Cara Kerja</a>
+        <a href="#harga" class="hover:text-brand-deep transition-colors">Harga</a>
+        <a href="#faq" class="hover:text-brand-deep transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Navbar CTA -->
+      <div class="flex items-center gap-3">
+        <a href="#harga" class="cta-lynk inline-flex items-center gap-2 bg-brand-coral hover:bg-brand-coralHover text-white text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-xl shadow-coral transition-all active:scale-95">
+          <span>Dapatkan Sekarang</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-white via-brand-bg to-brand-bg pt-10 pb-16 sm:pt-16 sm:pb-24">
+      <!-- Decorative Background Blobs -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-mint/70 blur-3xl opacity-70"></div>
+      <div class="pointer-events-none absolute top-1/2 -left-24 w-72 h-72 rounded-full bg-brand-coral/10 blur-3xl"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Column: Copywriting & CTA -->
+          <div class="lg:col-span-6 text-center lg:text-left">
+            <!-- Promo Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-mint border border-brand-mid/15 text-brand-deep text-xs sm:text-sm font-semibold mb-6">
+              <span class="w-2 h-2 rounded-full bg-brand-coral animate-pulse"></span>
+              <span>Sekali Bayar • Tanpa Langganan Bulanan • Privasi 100% di Google Drive Sendiri</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-brand-deep tracking-tight leading-[1.15] mb-5">
+              Kelola Keuangan &amp; Rumah Tangga Berdua, Lebih Tenang &amp; Transparan.
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
+              Aplikasi web full-screen untuk laptop &amp; HP berbasis <strong>Google Sheets pribadi</strong>. Catat pemasukan, anggaran, tabungan, hingga agenda pasutri dalam satu tempat—tanpa ribet dan tanpa biaya bulanan.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-8">
+              <a href="#" class="cta-lynk w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brand-coral hover:bg-brand-coralHover text-white font-bold text-base px-7 py-4 rounded-2xl shadow-coral transition-all hover:-translate-y-0.5 active:scale-95">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                <span>Beli Sekarang via Lynk.id</span>
+              </a>
+              <a href="#fitur" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-mint/50 text-brand-deep font-semibold text-base px-6 py-4 rounded-2xl border border-slate-200 transition-all">
+                <span>Lihat Fitur Lengkap</span>
+                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+              </a>
+            </div>
+
+            <!-- Trust Micro-Points -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-500 font-medium">
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-4 h-4 text-brand-mid"></i>
+                Data 100% milik sendiri
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="smartphone" class="w-4 h-4 text-brand-mid"></i>
+                Bisa di Android, iPhone &amp; Laptop
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="zap" class="w-4 h-4 text-brand-mid"></i>
+                Pasang cuma 3 menit
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Realistic Dashboard Mockup -->
+          <div class="lg:col-span-6">
+            <div class="relative mx-auto max-w-lg lg:max-w-none">
+              <!-- Floating Sync Badge -->
+              <div class="hidden sm:flex items-center gap-2 absolute -top-4 -right-3 z-20 bg-white px-3.5 py-2 rounded-2xl shadow-card border border-brand-mint">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span class="text-xs font-bold text-brand-deep">Tersinkron Berdua ✓</span>
+              </div>
+
+              <!-- App Window Card -->
+              <div class="bg-white rounded-3xl shadow-card border border-slate-200/80 overflow-hidden">
+                <!-- Mockup Top Bar -->
+                <div class="bg-brand-deep px-5 py-4 flex items-center justify-between text-white">
+                  <div class="flex items-center gap-2.5">
+                    <div class="flex gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-white/30"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-white/30"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-white/30"></span>
+                    </div>
+                    <span class="text-xs font-semibold text-brand-mint/90 ml-1">Dashboard Sejalan • November 2026</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-white/15 px-2.5 py-1 rounded-full">
+                    <i data-lucide="users" class="w-3 h-3"></i> Suami &amp; Istri
+                  </span>
+                </div>
+
+                <!-- Mockup Body -->
+                <div class="p-5 sm:p-6 space-y-5 bg-brand-bg/60">
+                  <!-- Top Row: Saldo Kas & Skor Kesehatan -->
+                  <div class="grid sm:grid-cols-2 gap-4">
+                    <!-- Saldo Kas Card -->
+                    <div class="bg-gradient-to-br from-brand-deep to-brand-mid text-white p-5 rounded-2xl shadow-sm">
+                      <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-medium text-brand-mint/80">Saldo Kas Bersama</span>
+                        <i data-lucide="wallet" class="w-4 h-4 text-brand-mint"></i>
+                      </div>
+                      <p class="text-2xl font-extrabold tracking-tight mb-3">Rp 6.850.000</p>
+                      <div class="flex items-center justify-between text-[11px] pt-2.5 border-t border-white/15">
+                        <span class="text-emerald-300 font-medium">▲ Masuk Rp 9,5 jt</span>
+                        <span class="text-rose-200 font-medium">▼ Keluar Rp 2,65 jt</span>
+                      </div>
+                    </div>
+
+                    <!-- Health Score Card -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-500">Skor Kesehatan Keuangan</span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-brand-mint text-brand-deep">Sangat Sehat</span>
+                      </div>
+                      <div class="my-2 flex items-baseline gap-1.5">
+                        <span class="text-3xl font-extrabold text-brand-deep">88</span>
+                        <span class="text-sm font-semibold text-slate-400">/ 100</span>
+                      </div>
+                      <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-brand-mid to-emerald-500 h-full rounded-full" style="width: 88%"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Budget Progress Card -->
+                  <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3.5">
+                    <div class="flex items-center justify-between">
+                      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Progres Anggaran Bulan Ini</h3>
+                      <span class="text-xs font-semibold text-brand-mid">Aman Terkendali</span>
+                    </div>
+
+                    <!-- Item 1 -->
+                    <div>
+                      <div class="flex justify-between text-xs font-semibold mb-1">
+                        <span class="text-slate-700">🍳 Belanja Dapur &amp; Harian</span>
+                        <span class="text-slate-500">Rp 1.450.000 / Rp 2.500.000</span>
+                      </div>
+                      <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div class="bg-brand-mid h-full rounded-full" style="width: 58%"></div>
+                      </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div>
+                      <div class="flex justify-between text-xs font-semibold mb-1">
+                        <span class="text-slate-700">💛 Dana Darurat &amp; Tabungan</span>
+                        <span class="text-emerald-600">Rp 1.500.000 / Rp 1.500.000 ✓</span>
+                      </div>
+                      <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div class="bg-emerald-500 h-full rounded-full" style="width: 100%"></div>
+                      </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div>
+                      <div class="flex justify-between text-xs font-semibold mb-1">
+                        <span class="text-slate-700">☕ Nafkah &amp; Jajan Pribadi</span>
+                        <span class="text-slate-500">Rp 420.000 / Rp 1.000.000</span>
+                      </div>
+                      <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div class="bg-brand-coral h-full rounded-full" style="width: 42%"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Mobile Sync Indicator -->
+                  <div class="flex sm:hidden items-center justify-center gap-2 text-xs font-bold text-brand-deep bg-brand-mint py-2 rounded-xl">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>Tersinkron Berdua Secara Real-Time ✓</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MASALAH PASUTRI ==================== -->
+    <section id="masalah" class="py-16 sm:py-24 bg-white border-y border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-coral mb-3">Sering Mengalami Ini?</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-deep tracking-tight mb-4">
+            Mengatur Uang Rumah Tangga Sering Bikin Pusing Kalau Belum Ada Sistemnya
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Bukan karena penghasilannya kurang, tapi sering kali karena pencatatannya masih tercecer di chat WhatsApp, kertas struk, atau cuma di ingatan.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Problem 1 -->
+          <div class="bg-brand-bg p-7 rounded-3xl border border-slate-200/70 hover:border-brand-mid/30 transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-brand-coral flex items-center justify-center mb-5">
+              <i data-lucide="wind" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-brand-deep mb-2.5">Gaji selalu terasa numpang lewat</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Baru pertengahan bulan, saldo sudah menipis tapi bingung uangnya habis ke mana saja. Akhirnya saling tanya dan bikin suasana rumah jadi tegang.
+            </p>
+          </div>
+
+          <!-- Problem 2 -->
+          <div class="bg-brand-bg p-7 rounded-3xl border border-slate-200/70 hover:border-brand-mid/30 transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5">
+              <i data-lucide="split" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-brand-deep mb-2.5">Bingung pisahkan uang dapur &amp; pribadi</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Uang belanja dapur, nafkah pribadi istri, pegangan suami, dan dana tabungan tercampur jadi satu. Akibatnya tabungan ikut terpakai tanpa sadar.
+            </p>
+          </div>
+
+          <!-- Problem 3 -->
+          <div class="bg-brand-bg p-7 rounded-3xl border border-slate-200/70 hover:border-brand-mid/30 transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-brand-mint text-brand-mid flex items-center justify-center mb-5">
+              <i data-lucide="credit-card" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-brand-deep mb-2.5">Malas bayar aplikasi berlangganan tiap bulan</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Mau pakai aplikasi keuangan di Play Store/App Store, eh fitur pentingnya dikunci dan harus bayar langganan Rp 50rb–100rb setiap bulan. Belum lagi soal privasi data.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FITUR UNGGULAN (BENTO GRID) ==================== -->
+    <section id="fitur" class="py-16 sm:py-24 bg-brand-bg">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-mid mb-3">Solusi Lengkap Dalam Satu Ruang</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-deep tracking-tight mb-4">
+            Semua yang Dibutuhkan Pasutri, Dirancang Rapi &amp; Praktis
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Bukan sekadar tabel Excel biasa—Sejalan tampil seperti aplikasi modern yang nyaman dipakai setiap hari.
+          </p>
+        </div>
+
+        <!-- Bento Grid -->
+        <div class="grid md:grid-cols-6 gap-5">
+          <!-- Feature 1 (Wide) -->
+          <div class="md:col-span-4 bg-brand-deep text-white p-7 sm:p-8 rounded-3xl shadow-soft flex flex-col justify-between relative overflow-hidden">
+            <div class="pointer-events-none absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-brand-mid/60 blur-2xl"></div>
+            <div class="relative z-10">
+              <div class="w-12 h-12 rounded-2xl bg-white/15 text-brand-mint flex items-center justify-center mb-5">
+                <i data-lucide="lock" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2.5">Sinkronisasi Berdua via Google Sheets Pribadi</h3>
+              <p class="text-sm sm:text-base text-brand-mint/85 leading-relaxed max-w-xl">
+                Suami catat dari HP, istri langsung bisa lihat updatenya dari HP-nya detik itu juga. Semua data tersimpan <strong>100% privat di Google Drive kamu sendiri</strong>, bukan di server orang lain.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="md:col-span-2 bg-white p-7 rounded-3xl border border-slate-200/80 shadow-soft">
+            <div class="w-12 h-12 rounded-2xl bg-brand-mint text-brand-deep flex items-center justify-center mb-5">
+              <i data-lucide="monitor-smartphone" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-brand-deep mb-2">Responsif Full-Screen Laptop &amp; Mobile</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Tampilan otomatis menyesuaikan layar HP (Android/iPhone) maupun layar lebar laptop tanpa perlu zoom-in/zoom-out.
+            </p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="md:col-span-3 bg-white p-7 rounded-3xl border border-slate-200/80 shadow-soft">
+            <div class="w-12 h-12 rounded-2xl bg-brand-mint text-brand-deep flex items-center justify-center mb-5">
+              <i data-lucide="activity" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-brand-deep mb-2">Filter Multi-Bulan &amp; Skor Kesehatan Keuangan (0–100)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Pantau kondisi keuangan rumah tangga secara objektif lewat skor otomatis (0–100) dan bandingkan pengeluaran antar bulan dengan mudah.
+            </p>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="md:col-span-3 bg-white p-7 rounded-3xl border border-slate-200/80 shadow-soft">
+            <div class="w-12 h-12 rounded-2xl bg-brand-mint text-brand-deep flex items-center justify-center mb-5">
+              <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-brand-deep mb-2">Export Laporan ke Excel / CSV Sekali Klik</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Butuh arsip bulanan atau mau evaluasi akhir tahun? Unduh seluruh rekap transaksi ke format Excel/CSV kapan saja hanya dengan satu klik.
+            </p>
+          </div>
+
+          <!-- Feature 5 -->
+          <div class="md:col-span-2 bg-white p-7 rounded-3xl border border-slate-200/80 shadow-soft">
+            <div class="w-12 h-12 rounded-2xl bg-brand-mint text-brand-deep flex items-center justify-center mb-5">
+              <i data-lucide="piggy-bank" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-brand-deep mb-2">Target Tabungan, Dana Darurat &amp; Pantau Cicilan</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Visualisasikan progres dana darurat, tabungan impian, dan jadwal cicilan agar tujuan keluarga lebih cepat tercapai.
+            </p>
+          </div>
+
+          <!-- Feature 6 (Wide) -->
+          <div class="md:col-span-4 bg-gradient-to-br from-brand-mint to-white p-7 sm:p-8 rounded-3xl border border-brand-mid/15 shadow-soft">
+            <div class="w-12 h-12 rounded-2xl bg-brand-coral/15 text-brand-coral flex items-center justify-center mb-5">
+              <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-brand-deep mb-2.5">Agenda Rumah Tangga, Daftar Belanja &amp; Kartu Deep Talk Pasutri</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
+              Lebih dari sekadar aplikasi keuangan! Dilengkapi jadwal agenda keluarga, checklist belanja bulanan bersama, serta <strong>Kartu Deep Talk</strong> untuk mempererat komunikasi suami-istri setiap pekan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CARA KERJA (3 LANGKAH) ==================== -->
+    <section id="cara-kerja" class="py-16 sm:py-24 bg-white border-y border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-mid mb-3">Tanpa Coding, Tanpa Ribet</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-deep tracking-tight mb-4">
+            3 Langkah Mudah Langsung Pakai Berdua
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Sudah dilengkapi panduan lengkap langkah demi langkah. Pemula pun bisa selesai pasang dalam 3 menit.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 relative">
+          <!-- Step 1 -->
+          <div class="relative bg-brand-bg p-7 rounded-3xl border border-slate-200/70">
+            <div class="w-11 h-11 rounded-2xl bg-brand-deep text-white font-extrabold text-lg flex items-center justify-center mb-5 shadow-sm">1</div>
+            <h3 class="text-lg font-bold text-brand-deep mb-2">Checkout di Lynk.id</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Pilih pembayaran instan via <strong>QRIS, Transfer Bank, atau E-Wallet</strong>. Akses file &amp; panduan langsung dikirim otomatis ke email kamu detik itu juga.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="relative bg-brand-bg p-7 rounded-3xl border border-slate-200/70">
+            <div class="w-11 h-11 rounded-2xl bg-brand-mid text-white font-extrabold text-lg flex items-center justify-center mb-5 shadow-sm">2</div>
+            <h3 class="text-lg font-bold text-brand-deep mb-2">Salin Template ke Google Drive</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Buka link akses yang diterima lalu klik <strong>1 tombol "Make a Copy"</strong>. Database otomatis tersimpan aman di akun Google Drive pribadimu.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="relative bg-brand-bg p-7 rounded-3xl border border-slate-200/70">
+            <div class="w-11 h-11 rounded-2xl bg-brand-coral text-white font-extrabold text-lg flex items-center justify-center mb-5 shadow-sm">3</div>
+            <h3 class="text-lg font-bold text-brand-deep mb-2">Deploy 1 Menit &amp; Pakai Berdua</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Ikuti panduan klik <em>Deploy</em> selama 1 menit, dapatkan link aplikasimu sendiri, lalu simpan di layar utama HP suami &amp; istri. Beres!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SECTION HARGA (PRICING CARD) ==================== -->
+    <section id="harga" class="py-16 sm:py-24 bg-brand-bg">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-xl mx-auto mb-10 sm:mb-12">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-coral mb-3">Investasi Terbaik Untuk Keluarga</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-deep tracking-tight mb-3">
+            Cukup Sekali Bayar, Pakai Selamanya
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Lebih hemat daripada harga 2 gelas kopi, tapi manfaat ketenangannya bisa dirasakan bertahun-tahun bersama pasangan.
+          </p>
+        </div>
+
+        <!-- Highlighted Pricing Card -->
+        <div class="relative bg-white rounded-[2rem] shadow-card border-2 border-brand-deep overflow-hidden">
+          <!-- Top Banner -->
+          <div class="bg-brand-deep text-white px-6 py-3.5 text-center text-xs sm:text-sm font-bold tracking-wide flex items-center justify-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-brand-coral"></i>
+            <span>PROMO SPESIAL PELUNCURAN — HEMAT 67%</span>
+          </div>
+
+          <div class="p-7 sm:p-10 lg:p-12 grid md:grid-cols-12 gap-8 items-center">
+            <!-- Left: Package & Price -->
+            <div class="md:col-span-5 text-center md:text-left md:border-r md:border-slate-200 md:pr-8">
+              <span class="inline-block px-3 py-1 rounded-full bg-brand-mint text-brand-deep text-xs font-bold mb-4">
+                Sejalan Lifetime Access
+              </span>
+              <div class="mb-2">
+                <span class="text-lg font-semibold text-slate-400 line-through">Rp 149.000</span>
+              </div>
+              <div class="flex items-baseline justify-center md:justify-start gap-1 mb-2">
+                <span class="text-4xl sm:text-5xl font-extrabold text-brand-deep tracking-tight">Rp 49.000</span>
+              </div>
+              <p class="text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 inline-block px-3 py-1 rounded-lg mb-6">
+                Sekali bayar selamanya • Tanpa biaya bulanan
+              </p>
+
+              <!-- Main Checkout Button -->
+              <a href="#" class="cta-lynk w-full inline-flex items-center justify-center gap-2.5 bg-brand-coral hover:bg-brand-coralHover text-white font-bold text-base px-6 py-4 rounded-2xl shadow-coral transition-all hover:-translate-y-0.5 active:scale-95">
+                <i data-lucide="lock" class="w-4 h-4"></i>
+                <span>Checkout Aman via Lynk.id</span>
+              </a>
+
+              <!-- Payment Method Badges -->
+              <div class="mt-5">
+                <p class="text-[11px] font-medium text-slate-400 mb-2">Pembayaran Otomatis &amp; Instan:</p>
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-1.5 text-[11px] font-bold text-slate-600">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">QRIS</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">GoPay</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">OVO</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">DANA</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">VA Bank</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: What You Get -->
+            <div class="md:col-span-7 space-y-4">
+              <h3 class="text-base font-bold text-brand-deep">Semua yang langsung kamu dapatkan:</h3>
+              <ul class="space-y-3.5 text-sm sm:text-base text-slate-700">
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-brand-mint text-brand-deep flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <span><strong>Master Google Sheets + Web App Sejalan Full-Screen</strong> (siap salin ke Google Drive pribadi).</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-brand-mint text-brand-deep flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <span><strong>Panduan Instalasi PDF / Video 3 Menit</strong> yang super jelas dan ramah pemula.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-brand-mint text-brand-deep flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <span><strong>Gratis Update Minor</strong> jika ada penyempurnaan tampilan atau perbaikan bug.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-brand-mint text-brand-deep flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <span><strong>Akses Seumur Hidup</strong> untuk kamu dan pasangan, tanpa batasan jumlah transaksi.</span>
+                </li>
+              </ul>
+
+              <div class="pt-3 border-t border-slate-100 flex items-center gap-2.5 text-xs text-slate-500">
+                <i data-lucide="message-circle" class="w-4 h-4 text-brand-mid shrink-0"></i>
+                <span>Butuh bantuan saat pasang? <a href="#" class="cta-wa font-semibold text-brand-deep underline hover:text-brand-coral">Tanya langsung via WhatsApp</a>.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. SECTION FAQ (ACCORDION) ==================== -->
+    <section id="faq" class="py-16 sm:py-24 bg-white border-t border-slate-200/70">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-mid mb-3">Pertanyaan Umum</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-deep tracking-tight">
+            Yang Sering Ditanyakan Sebelum Membeli
+          </h2>
+        </div>
+
+        <div class="space-y-3.5" id="faq-container">
+          <!-- FAQ 1 -->
+          <div class="faq-item bg-brand-bg rounded-2xl border border-slate-200/80 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brand-deep text-sm sm:text-base hover:bg-brand-mint/40 transition-colors" aria-expanded="true">
+              <span>Apakah datanya aman?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand-mid shrink-0 transition-transform duration-200 rotate-180"></i>
+            </button>
+            <div class="faq-content px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+              Sangat aman. Setelah kamu menyalin template ke Google Drive pribadimu, seluruh data pemasukan, pengeluaran, dan catatan rumah tangga tersimpan <strong>100% di akun Google milikmu sendiri</strong>. Kami sebagai pembuat aplikasi sama sekali tidak bisa melihat atau mengakses datamu.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item bg-brand-bg rounded-2xl border border-slate-200/80 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brand-deep text-sm sm:text-base hover:bg-brand-mint/40 transition-colors" aria-expanded="false">
+              <span>Apakah ada biaya bulanan?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand-mid shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+              <strong>Tidak ada sama sekali.</strong> Kamu cukup bayar sekali saja (Rp 49.000) di awal melalui Lynk.id. Karena berjalan menggunakan layanan gratis Google Sheets &amp; Google Apps Script di akun Google pribadimu, kamu tidak perlu membayar biaya server atau langganan bulanan lagi.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item bg-brand-bg rounded-2xl border border-slate-200/80 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brand-deep text-sm sm:text-base hover:bg-brand-mint/40 transition-colors" aria-expanded="false">
+              <span>Bisa dibuka di iPhone, Android, dan Laptop?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand-mid shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+              Bisa banget! Sejalan adalah aplikasi berbasis web (Web App), jadi cukup dibuka lewat browser (Chrome, Safari, dll) di <strong>iPhone, Android, Tablet, maupun Laptop</strong>. Kamu juga bisa menambahkannya ke layar utama HP (*Add to Home Screen*) agar terasa persis seperti aplikasi bawaan.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item bg-brand-bg rounded-2xl border border-slate-200/80 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brand-deep text-sm sm:text-base hover:bg-brand-mint/40 transition-colors" aria-expanded="false">
+              <span>Saya kurang paham teknologi/coding, apakah susah pasangnya?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand-mid shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+              Tenang, kamu <strong>tidak perlu menulis satu baris kode pun</strong>. Semua kode sudah terpasang otomatis di dalam template. Kamu hanya perlu mengikuti panduan bergambar/video singkat (klik salin → klik deploy) sekitar 3 menit, dan kalau ada kendala kami siap bantu lewat WhatsApp.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. FOOTER ==================== -->
+  <footer class="bg-brand-deep text-brand-mint/80 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M5 17C5 13 8 11 12 11C16 11 19 9 19 5" stroke="#E6F4F1" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M5 19C5 15.5 8 14 12 14C16 14 19 12 19 8.5" stroke="#E86A58" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="font-bold text-white">Sejalan — Ruang Pasutri</span>
+      </div>
+      <p class="text-xs text-brand-mint/70">
+        &copy; <span id="current-year"></span> Sejalan. Dibuat untuk membantu keluarga Indonesia lebih tenang &amp; transparan.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== STICKY BOTTOM CTA BAR (MOBILE ONLY) ==================== -->
+  <div class="fixed bottom-0 inset-x-0 z-50 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 shadow-[0_-8px_25px_rgba(15,61,62,0.1)]">
+    <div class="flex items-center justify-between gap-3 max-w-md mx-auto">
+      <div>
+        <span class="block text-[11px] text-slate-400 line-through leading-none">Rp 149.000</span>
+        <span class="block text-lg font-extrabold text-brand-deep leading-tight">Rp 49.000</span>
+      </div>
+      <a href="#" class="cta-lynk flex-1 inline-flex items-center justify-center gap-2 bg-brand-coral hover:bg-brand-coralHover text-white font-bold text-sm px-5 py-3 rounded-xl shadow-coral active:scale-95 transition-all">
+        <span>Beli via Lynk.id</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== KONFIGURASI & INTERAKSI ==================== -->
+  <script>
+    // =========================================================================
+    // KONFIGURASI LINK UTAMA (Cukup ubah di sini, semua tombol otomatis update!)
+    // =========================================================================
+    const LYNK_CHECKOUT_URL = 'http://lynk.id/ruangsejalan/k953lj3qee3x/checkout';
+    const WHATSAPP_URL = 'https://wa.me/6281318094003?text=Halo%20Admin%20Sejalan,%20saya%20mau%20tanya%20tentang%20Aplikasi%20Sejalan%20Pasutri';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Inisialisasi Ikon Lucide
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      // 2. Pasang link Lynk.id & WhatsApp ke seluruh tombol CTA
+      document.querySelectorAll('.cta-lynk').forEach((el) => {
+        el.setAttribute('href', LYNK_CHECKOUT_URL);
+        el.setAttribute('target', '_blank');
+        el.setAttribute('rel', 'noopener noreferrer');
+      });
+
+      document.querySelectorAll('.cta-wa').forEach((el) => {
+        el.setAttribute('href', WHATSAPP_URL);
+        el.setAttribute('target', '_blank');
+        el.setAttribute('rel', 'noopener noreferrer');
+      });
+
+      // 3. Tahun otomatis di footer
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // 4. Interaksi Accordion FAQ
+      const faqTriggers = document.querySelectorAll('.faq-trigger');
+      faqTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.faq-item');
+          const content = item.querySelector('.faq-content');
+          const icon = trigger.querySelector('.faq-icon');
+          const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+          // Tutup semua item lain agar rapi
+          faqTriggers.forEach((otherTrigger) => {
+            if (otherTrigger !== trigger) {
+              otherTrigger.setAttribute('aria-expanded', 'false');
+              otherTrigger.closest('.faq-item').querySelector('.faq-content').classList.add('hidden');
+              otherTrigger.querySelector('.faq-icon').classList.remove('rotate-180');
+            }
+          });
+
+          // Toggle item yang diklik
+          if (isOpen) {
+            trigger.setAttribute('aria-expanded', 'false');
+            content.classList.add('hidden');
+            icon.classList.remove('rotate-180');
+          } else {
+            trigger.setAttribute('aria-expanded', 'true');
+            content.classList.remove('hidden');
+            icon.classList.add('rotate-180');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
